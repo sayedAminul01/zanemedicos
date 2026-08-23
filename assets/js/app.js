@@ -173,7 +173,9 @@
       el.style.transitionDelay = ((i % 4) * 60) + 'ms';
     });
 
+    var ioFired = false;
     var io = new IntersectionObserver(function (entries) {
+      ioFired = true;
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
@@ -182,9 +184,13 @@
     targets.forEach(function (el) { io.observe(el); });
 
     // Safety net: an animation is never worth hiding clinic information over.
-    // If the observer has not fired for something after a few seconds
-    // (background tab, odd browser), show it anyway.
+    // The observer reports on every target as soon as it starts, so if nothing
+    // has come back at all after a few seconds it is broken — drop the effect
+    // and show everything. (Checking the flag rather than just revealing
+    // everything keeps the animation intact in the normal case.)
     setTimeout(function () {
+      if (ioFired) return;
+      io.disconnect();
       targets.forEach(function (el) { el.classList.add('is-in'); });
     }, 3000);
   })();
