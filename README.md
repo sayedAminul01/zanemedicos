@@ -23,7 +23,7 @@ phone, pre-filled and ready to send.
 | Medicine delivery | 5 km radius from Kayakuchi Bazar, within 2 hours |
 | Map + directions | Google Maps embed, no API key needed |
 | PWA | Installable to a phone home screen, works offline |
-| Dark mode | Follows the phone's setting, with a manual toggle |
+| Dark mode | Off by default for everyone; only the toggle in the header turns it on |
 | SEO | Meta + Open Graph tags, `MedicalClinic`/`Dentist` structured data, sitemap, robots |
 | Accessibility | Keyboard navigable, labelled inputs, skip link, honours reduced-motion |
 
@@ -100,49 +100,47 @@ npx serve .
 
 | | |
 |---|---|
-| Host | GitHub Pages, from the `main` branch, root folder |
-| Domain | `zanemedicos.alienweb.in` — set in the `CNAME` file |
-| DNS | Cloudflare, on the `alienweb.in` zone |
-| HTTPS | Cloudflare edge certificate (proxied), same as `computer.alienweb.in` |
+| Host | Cloudflare Workers static assets — Worker `zanemedicos-site` |
+| Domain | `zanemedicos.alienweb.in`, a Workers **custom domain** |
+| DNS | Cloudflare, `alienweb.in` zone — record created and owned by the custom domain |
+| HTTPS | Cloudflare edge certificate, issued automatically |
+| Source of truth | this GitHub repo |
 
-Push to `main` and GitHub Pages redeploys automatically.
+### Deploying a change
 
-`.nojekyll` is present so GitHub serves the files as-is rather than running them
-through Jekyll.
-
-### The DNS record
-
-```
-Type:    CNAME
-Name:    zanemedicos
-Target:  sayedaminul01.github.io
-Proxy:   Proxied (orange cloud)
-TTL:     Auto
+```bash
+wrangler deploy
 ```
 
-### Cloudflare SSL settings
+Run it from the project folder. It uploads the whole folder minus everything
+listed in `.assetsignore`, and takes a few seconds. Config lives in
+`wrangler.toml`.
 
-With the orange cloud on, **Cloudflare** issues the certificate visitors see, and
-GitHub never gets to issue one of its own. Two settings have to be right:
+There is also `.github/workflows/deploy.yml`, which does the same thing on every
+push to `main`. It stays dormant until you add a `CLOUDFLARE_API_TOKEN`
+repository secret — instructions are in the file — so it will not produce failed
+runs before then.
 
-| Setting | Value | Why |
-|---|---|---|
-| SSL/TLS → Overview | **Full** | Cloudflare talks to GitHub over HTTPS |
-| SSL/TLS → Edge Certificates → Always Use HTTPS | **On** | sends `http://` visitors to `https://` |
+### About the DNS record
 
-> **Do not use "Flexible".** Flexible makes Cloudflare fetch the origin over plain
-> HTTP, GitHub Pages answers with a redirect to HTTPS, and Cloudflare follows it
-> back to itself — an infinite redirect loop, and the site stops loading. **Full**
-> is the correct mode here.
->
-> **Full (strict)** will *not* work while proxied either: it requires the origin
-> certificate to match `zanemedicos.alienweb.in`, and GitHub can only issue that
-> certificate if it can validate the domain — which the proxy prevents. Full
-> (strict) is only an option if you first run grey-cloud long enough for GitHub to
-> issue its certificate, then switch the proxy on.
+**Do not create a DNS record for `zanemedicos` by hand.** The Workers custom
+domain already created it and manages it; a second record for the same hostname
+will conflict. You can see it in the Cloudflare dashboard under
+**alienweb.in → DNS**, and under **Workers & Pages → zanemedicos-site → Settings
+→ Domains & Routes**.
 
-GitHub's own **Enforce HTTPS** checkbox stays greyed out while the record is
-proxied. That is expected, not a fault — Cloudflare is terminating TLS instead.
+The certificate is Cloudflare's own, renewed automatically. No SSL/TLS mode
+needs changing, and none of the Flexible/Full/Full-strict caveats that apply to
+proxying a third-party origin apply here — Cloudflare is both the CDN and the
+origin.
+
+### GitHub Pages
+
+The repo still has Pages enabled at
+`https://sayedaminul01.github.io/zanemedicos/` as a spare. It is **not** what
+serves the custom domain, and the `CNAME` file has been removed so it no longer
+claims `zanemedicos.alienweb.in`. Ignore it, or turn it off in the repo
+settings — it does no harm either way.
 
 ---
 

@@ -1,0 +1,19 @@
+# Deploys this folder to Cloudflare Workers static assets, which serves
+# https://zanemedicos.alienweb.in
+#
+#   wrangler deploy
+#
+# The custom domain below is managed by Cloudflare: it created and keeps the
+# proxied DNS record on the alienweb.in zone, and it supplies the HTTPS
+# certificate. Do not add a second record for this hostname by hand.
+
+name = "zanemedicos-site"
+compatibility_date = "2026-08-23"
+
+[assets]
+directory = "."
+not_found_handling = "404-page"
+
+[[routes]]
+pattern = "zanemedicos.alienweb.in"
+custom_domain = true

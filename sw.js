@@ -14,7 +14,6 @@ var RUNTIME_CACHE = 'zane-runtime-' + CACHE_VERSION;
 var SHELL = [
   '/',
   '/index.html',
-  '/404.html',
   '/assets/css/styles.css',
   '/assets/js/config.js',
   '/assets/js/app.js',

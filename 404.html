@@ -6,6 +6,10 @@
 <title>Page not found — Zane Medicos &amp; Dental Clinic</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f7da8">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('zane-theme');}catch(e){}
+document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();
+</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -36,12 +40,5 @@
       </div>
     </div>
   </main>
-  <script>
-    (function(){
-      var s=null; try{s=localStorage.getItem('zane-theme');}catch(e){}
-      var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', s || (d?'dark':'light'));
-    })();
-  </script>
 </body>
 </html>

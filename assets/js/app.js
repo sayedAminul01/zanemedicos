@@ -72,8 +72,9 @@
     var stored = null;
     try { stored = localStorage.getItem('zane-theme'); } catch (e) {}
 
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    apply(stored || (prefersDark ? 'dark' : 'light'));
+    // Light is the default for everyone. The visitor's OS setting is
+    // deliberately ignored — dark is used only if they pick it here.
+    apply(stored === 'dark' ? 'dark' : 'light');
 
     function apply(mode) {
       root.setAttribute('data-theme', mode);
@@ -81,6 +82,8 @@
         toggle.setAttribute('aria-label',
           mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
       }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', mode === 'dark' ? '#0a1419' : '#0f7da8');
     }
 
     if (toggle) {
