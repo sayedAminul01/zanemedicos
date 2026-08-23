@@ -30,6 +30,18 @@ window.ZANE_CONFIG = {
     country: 'India'
   },
 
+  /* ---- the clinic's pin on Google Maps ------------------
+     Coordinates of the Google Business listing. These drive the
+     "Get directions" button. If you ever move premises, update the
+     two numbers here and the <iframe> src in index.html.
+     -------------------------------------------------------- */
+  map: {
+    lat: 26.3948809,
+    lng: 91.0677231,
+    placeName: 'Zane Medicos and Dental Clinic',
+    placeUrl: 'https://www.google.com/maps/place/Zane+Medicos+and+Dental+Clinic/@26.3948809,91.0677231,17z'
+  },
+
   /* ---- medicine home delivery -------------------------- */
   delivery: {
     radiusKm: 5,

@@ -207,10 +207,15 @@
     var direct = $('#waDirect');
     if (direct) direct.href = waLink(greeting + 'your services.');
 
+    // Navigate to the exact pin rather than to a text search of the address —
+    // "B.B. Road, Kayakuchi" is ambiguous to Google, the coordinates are not.
     var dir = $('#directionsLink');
     if (dir) {
-      dir.href = 'https://www.google.com/maps/dir/?api=1&destination=' +
-                 encodeURIComponent((CFG.clinicName || '') + ', ' + fullAddress());
+      var m = CFG.map || {};
+      dir.href = (m.lat && m.lng)
+        ? 'https://www.google.com/maps/dir/?api=1&destination=' + m.lat + '%2C' + m.lng
+        : 'https://www.google.com/maps/dir/?api=1&destination=' +
+          encodeURIComponent((CFG.clinicName || '') + ', ' + fullAddress());
     }
 
     var year = $('#year');

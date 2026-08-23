@@ -72,6 +72,17 @@ with a banner comment (`<!-- ==== DENTAL ==== -->` and so on).
 badge circle in the source image is detected at centre `(1603, 1585)` radius
 `1115` — see the git history for the generation script.
 
+### Service illustrations
+
+`assets/img/svc/*.svg` are the illustrations on the three department cards and
+the eight dental service cards. They are **AI-generated vector artwork**, and
+each file carries a C2PA provenance manifest recording that — please leave that
+metadata in place. They are drawn on a white field, which is why the cards use
+`object-fit: contain` on a white tile: the letterboxing is invisible.
+
+To swap one out, drop a replacement at the same path. Roughly square artwork
+suits the service tiles; 4:3 suits the department banners.
+
 ---
 
 ## Running it locally
@@ -92,7 +103,7 @@ npx serve .
 | Host | GitHub Pages, from the `main` branch, root folder |
 | Domain | `zanemedicos.alienweb.in` — set in the `CNAME` file |
 | DNS | Cloudflare, on the `alienweb.in` zone |
-| HTTPS | GitHub-issued certificate, enforced |
+| HTTPS | Cloudflare edge certificate (proxied), same as `computer.alienweb.in` |
 
 Push to `main` and GitHub Pages redeploys automatically.
 
@@ -105,13 +116,33 @@ through Jekyll.
 Type:    CNAME
 Name:    zanemedicos
 Target:  sayedaminul01.github.io
-Proxy:   DNS only (grey cloud)
+Proxy:   Proxied (orange cloud)
+TTL:     Auto
 ```
 
-Proxy **must** be off, at least until GitHub has issued the certificate —
-GitHub validates the domain by following the CNAME, and Cloudflare's orange-cloud
-proxy hides it. Once HTTPS is live on GitHub's side you may turn the proxy on if
-you want Cloudflare's CDN, but only with SSL/TLS mode set to **Full (strict)**.
+### Cloudflare SSL settings
+
+With the orange cloud on, **Cloudflare** issues the certificate visitors see, and
+GitHub never gets to issue one of its own. Two settings have to be right:
+
+| Setting | Value | Why |
+|---|---|---|
+| SSL/TLS → Overview | **Full** | Cloudflare talks to GitHub over HTTPS |
+| SSL/TLS → Edge Certificates → Always Use HTTPS | **On** | sends `http://` visitors to `https://` |
+
+> **Do not use "Flexible".** Flexible makes Cloudflare fetch the origin over plain
+> HTTP, GitHub Pages answers with a redirect to HTTPS, and Cloudflare follows it
+> back to itself — an infinite redirect loop, and the site stops loading. **Full**
+> is the correct mode here.
+>
+> **Full (strict)** will *not* work while proxied either: it requires the origin
+> certificate to match `zanemedicos.alienweb.in`, and GitHub can only issue that
+> certificate if it can validate the domain — which the proxy prevents. Full
+> (strict) is only an option if you first run grey-cloud long enough for GitHub to
+> issue its certificate, then switch the proxy on.
+
+GitHub's own **Enforce HTTPS** checkbox stays greyed out while the record is
+proxied. That is expected, not a fault — Cloudflare is terminating TLS instead.
 
 ---
 

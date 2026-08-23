@@ -306,13 +306,25 @@ html[data-theme="dark"] .float-card__icon--red{background:#3a1414}
 
 /* ---------- pillars ---------- */
 .pillars{padding-block:var(--sec);background:var(--bg)}
-.pillar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.pillar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.25rem}
 .pillar{
   display:block;background:var(--card);border:1px solid var(--line);
   border-radius:var(--r-lg);padding:2rem 1.75rem;box-shadow:var(--shadow-sm);
   transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
 }
 .pillar:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--brand-100)}
+
+/* Illustration band. Negative margins pull it out to the card edge; the
+   artwork ships on a white field, so object-fit:contain letterboxes into
+   the same white and the join is invisible. */
+.pillar__media{
+  display:block;margin:-2rem -1.75rem 1.35rem;
+  background:#fff;border-bottom:1px solid var(--line);
+  border-radius:calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0;
+  overflow:hidden;aspect-ratio:16/10;
+}
+.pillar__media img{width:100%;height:100%;object-fit:contain;display:block}
+
 .pillar__icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;margin-bottom:1.15rem}
 .pillar__icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pillar__icon--blue{background:var(--brand-100);color:var(--brand)}
@@ -326,7 +338,7 @@ html[data-theme="dark"] .pillar__icon--red{background:#3a1414;color:#ff6b6b}
 .pillar:hover .pillar__link svg{transform:translateX(4px)}
 
 /* ---------- service cards ---------- */
-.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.1rem}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr));gap:1.1rem}
 .svc{
   position:relative;background:var(--card);border:1px solid var(--line);
   border-radius:var(--r);padding:1.6rem 1.4rem 1.4rem;
@@ -338,11 +350,19 @@ html[data-theme="dark"] .pillar__icon--red{background:#3a1414;color:#ff6b6b}
 }
 .svc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-100)}
 .svc:hover::before{opacity:1}
+.svc__head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.95rem}
+.svc__media{
+  width:66px;height:66px;flex:none;border-radius:14px;overflow:hidden;
+  background:#fff;border:1px solid var(--line);display:grid;place-items:center;
+}
+.svc__media img{width:100%;height:100%;object-fit:contain;display:block}
+
 .svc__num{
   display:inline-block;font-family:var(--font-head);font-size:.78rem;font-weight:800;
   letter-spacing:.06em;color:var(--brand);background:var(--brand-50);
   border:1px solid var(--brand-100);padding:.2rem .55rem;border-radius:6px;margin-bottom:.85rem;
 }
+.svc__head .svc__num{margin-bottom:0}
 .svc p{color:var(--muted);font-size:.925rem;margin-top:.5rem}
 
 .section-foot{margin-top:2.5rem;text-align:center}
@@ -369,7 +389,7 @@ html[data-theme="dark"] .pillar__icon--red{background:#3a1414;color:#ff6b6b}
   background:var(--surface-2);padding:.35rem .8rem;border-radius:999px;font-weight:600;
 }
 
-.tick-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.55rem 1.5rem;margin-top:1.1rem}
+.tick-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:.55rem 1.5rem;margin-top:1.1rem}
 .tick-list li{position:relative;padding-left:1.75rem;color:var(--ink-2);font-size:.95rem}
 .tick-list li::before{
   content:'';position:absolute;left:0;top:.5em;width:16px;height:16px;border-radius:50%;
@@ -448,7 +468,7 @@ html[data-theme="dark"] input[type=date]::-webkit-calendar-picker-indicator{filt
 .hint{color:var(--muted);font-size:.82rem;margin-top:.35rem}
 .form-note{color:var(--muted);font-size:.84rem;margin-top:1rem;text-align:center;line-height:1.55}
 
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 1rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:0 1rem}
 
 .fs{border:0;padding:0;margin:0 0 1.75rem}
 .fs__legend{
@@ -461,7 +481,7 @@ html[data-theme="dark"] input[type=date]::-webkit-calendar-picker-indicator{filt
 }
 
 /* service choice cards */
-.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.85rem}
 .choice input{position:absolute;opacity:0;width:0;height:0}
 .choice__box{
   display:flex;flex-direction:column;gap:.3rem;height:100%;cursor:pointer;
@@ -494,7 +514,7 @@ html[data-theme="dark"] .sent{background:#0e2e1e;border-color:#1d5638;color:#8ee
 html[data-theme="dark"] .sent a{color:#8ee5b4}
 
 /* ---------- why grid ---------- */
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1.1rem}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:1.1rem}
 .why{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem 1.5rem;transition:transform .2s ease,box-shadow .2s ease}
 .why:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .why__icon{width:46px;height:46px;border-radius:13px;background:var(--brand-100);color:var(--brand);display:grid;place-items:center;margin-bottom:1rem}
