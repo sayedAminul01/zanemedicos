@@ -1,0 +1,25 @@
+{
+  "name": "Zane Medicos & Dental Clinic",
+  "short_name": "Zane Medicos",
+  "description": "Dental care, psychiatry & de-addiction treatment, and 2-hour door-to-door medicine delivery in Kayakuchi, Barpeta, Assam.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0f7da8",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["medical", "health"],
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Book an appointment", "url": "/#book" },
+    { "name": "Order medicines", "url": "/#delivery" },
+    { "name": "Find the clinic", "url": "/#visit" }
+  ]
+}
